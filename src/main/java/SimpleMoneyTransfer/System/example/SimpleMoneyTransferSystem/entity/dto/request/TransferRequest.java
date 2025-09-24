@@ -1,0 +1,24 @@
+package SimpleMoneyTransfer.System.example.SimpleMoneyTransferSystem.entity.dto.request;
+
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+import lombok.Getter;
+import lombok.Setter;
+
+import java.math.BigDecimal;
+
+@Setter
+@Getter
+public class TransferRequest {
+    @NotBlank(message = "Source account is required")
+    private String fromAccount;
+    @NotBlank(message = "Target account is required")
+    private String toAccount;
+
+    @NotNull(message = "Amount is required")
+    @Positive(message = "Amount must be positive")
+    private BigDecimal amount;
+
+    private String description;
+}
